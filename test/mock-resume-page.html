@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>模拟招聘官网简历填写测试页（仿大易 Hotjob 布局）</title>
+  <style>
+    body { font-family: "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #333; margin: 0; padding: 24px; }
+    .container { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 24px 32px; }
+    .top-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 14px; margin-bottom: 20px; }
+    .top-header .title { color: #2563eb; font-size: 18px; font-weight: 600; }
+    .section { margin-bottom: 28px; }
+    .section h3 { color: #2563eb; font-size: 16px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 16px; }
+    table.form-tbl { width: 100%; border-collapse: separate; border-spacing: 0 12px; }
+    table.form-tbl td.lbl { width: 120px; text-align: right; padding-right: 12px; color: #555; font-size: 13.5px; white-space: nowrap; }
+    table.form-tbl td.val { width: 320px; }
+    .star { color: #e11d48; margin-left: 2px; }
+    input[type="text"], input[type="email"], select, textarea {
+      height: 34px; border: 1px solid #d1d5db; border-radius: 3px; padding: 0 8px; font-size: 13px; box-sizing: border-box;
+    }
+    input[type="text"], input[type="email"], select { width: 220px; }
+    select.half { width: 106px; margin-right: 6px; }
+    select.code { width: 92px; margin-right: 6px; }
+    input.phone { width: 122px; }
+    textarea { width: 92%; height: 84px; padding: 8px; font-family: inherit; }
+    .card-box { border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px 18px; margin-bottom: 14px; background: #fafafa; }
+    .card-box h4 { margin: 0 0 10px; font-size: 14px; color: #374151; }
+    .demo-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="demo-banner">
+      <strong>测试说明：</strong>本页面模拟真实公司招聘官网（含异步省市级联下拉、单选框、多段教育经历、工作经历与自我评价）。请点击浏览器右上角「简历自动填写助手」或按 <code>Alt + Shift + F</code> 体验一键填写！
+    </div>
+
+    <div class="top-header">
+      <div class="title">简历填写 <span style="color:#dc2626;font-size:13px;margin-left:10px;">简历完整即可投递</span></div>
+      <div>
+        <label for="resumeTitle" style="font-size:13px;color:#555;">简历名称：</label>
+        <input id="resumeTitle" type="text" value="个人简历" style="width:160px;" />
+      </div>
+    </div>
+
+    <!-- 个人基本信息（完全参照截图结构） -->
+    <div class="section">
+      <h3><span class="star">*</span> 个人基本信息</h3>
+      <table class="form-tbl">
+        <tr>
+          <td class="lbl">姓名<span class="star">*</span></td>
+          <td class="val"><input type="text" name="candidateName" /></td>
+          <td class="lbl">性别<span class="star">*</span></td>
+          <td class="val">
+            <label><input type="radio" name="gender" value="1" /> 男</label>
+            <label style="margin-left:16px;"><input type="radio" name="gender" value="2" /> 女</label>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl">出生日期<span class="star">*</span></td>
+          <td class="val"><input type="text" name="birthday" placeholder="YYYY-MM-DD" /></td>
+          <td class="lbl">国籍/地区<span class="star">*</span></td>
+          <td class="val">
+            <select name="nationality">
+              <option value="">--请选择--</option>
+              <option value="CN">中国大陆</option>
+              <option value="HK">中国香港</option>
+              <option value="US">美国</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl">民族</td>
+          <td class="val">
+            <select name="nation">
+              <option value="">--请选择--</option>
+              <option value="01">汉族</option>
+              <option value="02">回族</option>
+              <option value="03">满族</option>
+            </select>
+          </td>
+          <td class="lbl">婚姻状况</td>
+          <td class="val">
+            <select name="marital">
+              <option value="">--请选择--</option>
+              <option value="1">未婚</option>
+              <option value="2">已婚</option>
+              <option value="3">保密</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl">政治面貌</td>
+          <td class="val">
+            <select name="political">
+              <option value="">--请选择--</option>
+              <option value="1">中共党员</option>
+              <option value="2">共青团员</option>
+              <option value="3">群众</option>
+            </select>
+          </td>
+          <td class="lbl">现居住地</td>
+          <td class="val">
+            <select id="cur-prov" class="half">
+              <option value="">请选择</option>
+              <option value="SH">上海市</option>
+              <option value="JS">江苏省</option>
+              <option value="BJ">北京市</option>
+            </select>
+            <select id="cur-city" class="half">
+              <option value="">请选择</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl">户口所在地</td>
+          <td class="val">
+            <select id="hukou-prov" class="half">
+              <option value="">请选择</option>
+              <option value="SH">上海市</option>
+              <option value="JS">江苏省</option>
+              <option value="BJ">北京市</option>
+            </select>
+            <select id="hukou-city" class="half">
+              <option value="">请选择</option>
+            </select>
+          </td>
+          <td class="lbl">证件类型</td>
+          <td class="val">
+            <select name="idType">
+              <option value="">--请选择--</option>
+              <option value="ID">身份证</option>
+              <option value="PASS">护照</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl">证件号码</td>
+          <td class="val"><input type="text" name="certNo" /></td>
+          <td class="lbl">身份证号码</td>
+          <td class="val"><input type="text" name="idCardNo" /></td>
+        </tr>
+        <tr>
+          <td class="lbl">学位</td>
+          <td class="val">
+            <select name="degree">
+              <option value="">--请选择--</option>
+              <option value="bachelor">学士</option>
+              <option value="master">硕士</option>
+              <option value="doctor">博士</option>
+            </select>
+          </td>
+          <td class="lbl">学历</td>
+          <td class="val">
+            <select name="education">
+              <option value="">--请选择--</option>
+              <option value="ug">大学本科</option>
+              <option value="pg">硕士研究生</option>
+              <option value="phd">博士研究生</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl">毕业时间</td>
+          <td class="val"><input type="text" name="gradDate" placeholder="YYYY-MM" /></td>
+          <td class="lbl">毕业院校</td>
+          <td class="val"><input type="text" name="gradSchool" /></td>
+        </tr>
+        <tr>
+          <td class="lbl">专业</td>
+          <td class="val"><input type="text" name="gradMajor" /></td>
+          <td class="lbl">移动电话</td>
+          <td class="val">
+            <select class="code" name="phoneArea">
+              <option value="+86">中国大陆</option>
+              <option value="+852">中国香港</option>
+            </select>
+            <input type="text" class="phone" name="mobile" />
+          </td>
+        </tr>
+        <tr>
+          <td class="lbl">电子邮箱</td>
+          <td class="val"><input type="email" name="email" placeholder="不建议您使用学校邮箱和Outlook" /></td>
+          <td class="lbl">通信地址</td>
+          <td class="val"><input type="text" name="mailAddress" /></td>
+        </tr>
+        <tr>
+          <td class="lbl">是否接受调剂<span class="star">*</span></td>
+          <td class="val">
+            <select name="acceptTransfer">
+              <option value="">--请选择--</option>
+              <option value="Y">是</option>
+              <option value="N">否</option>
+            </select>
+          </td>
+          <td class="lbl">公司内部推荐码<span class="star">*</span></td>
+          <td class="val"><input type="text" name="referralCode" placeholder="若无请留空或填无" /></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 教育经历（多段） -->
+    <div class="section">
+      <h3>教育经历</h3>
+      <div class="card-box">
+        <h4>教育经历 1</h4>
+        <table class="form-tbl">
+          <tr>
+            <td class="lbl">学校名称<span class="star">*</span></td>
+            <td class="val"><input type="text" /></td>
+            <td class="lbl">专业名称<span class="star">*</span></td>
+            <td class="val"><input type="text" /></td>
+          </tr>
+          <tr>
+            <td class="lbl">入学时间</td>
+            <td class="val"><input type="text" placeholder="YYYY-MM" /></td>
+            <td class="lbl">毕业时间</td>
+            <td class="val"><input type="text" placeholder="YYYY-MM" /></td>
+          </tr>
+          <tr>
+            <td class="lbl">学历</td>
+            <td class="val">
+              <select>
+                <option value="">--请选择--</option>
+                <option value="bachelor">本科</option>
+                <option value="master">硕士</option>
+                <option value="doctor">博士</option>
+              </select>
+            </td>
+            <td class="lbl">GPA</td>
+            <td class="val"><input type="text" /></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card-box">
+        <h4>教育经历 2</h4>
+        <table class="form-tbl">
+          <tr>
+            <td class="lbl">学校名称<span class="star">*</span></td>
+            <td class="val"><input type="text" /></td>
+            <td class="lbl">专业名称<span class="star">*</span></td>
+            <td class="val"><input type="text" /></td>
+          </tr>
+          <tr>
+            <td class="lbl">入学时间</td>
+            <td class="val"><input type="text" placeholder="YYYY-MM" /></td>
+            <td class="lbl">毕业时间</td>
+            <td class="val"><input type="text" placeholder="YYYY-MM" /></td>
+          </tr>
+          <tr>
+            <td class="lbl">学历</td>
+            <td class="val">
+              <select>
+                <option value="">--请选择--</option>
+                <option value="bachelor">本科</option>
+                <option value="master">硕士</option>
+                <option value="doctor">博士</option>
+              </select>
+            </td>
+            <td class="lbl">GPA</td>
+            <td class="val"><input type="text" /></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 工作经历 -->
+    <div class="section">
+      <h3>工作经历</h3>
+      <table class="form-tbl">
+        <tr>
+          <td class="lbl">公司名称</td>
+          <td class="val"><input type="text" /></td>
+          <td class="lbl">职位名称</td>
+          <td class="val"><input type="text" /></td>
+        </tr>
+        <tr>
+          <td class="lbl">开始时间</td>
+          <td class="val"><input type="text" placeholder="YYYY-MM" /></td>
+          <td class="lbl">结束时间</td>
+          <td class="val"><input type="text" placeholder="YYYY-MM" /></td>
+        </tr>
+        <tr>
+          <td class="lbl">工作描述</td>
+          <td class="val" colspan="3"><textarea></textarea></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 自我评价 -->
+    <div class="section">
+      <h3>自我评价</h3>
+      <table class="form-tbl">
+        <tr>
+          <td class="lbl">自我评价</td>
+          <td class="val" colspan="3"><textarea></textarea></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // 模拟真实招聘官网的异步 AJAX 省市级联加载（延迟 200ms 更新市下拉框）
+    const CITY_DATA = {
+      SH: ['浦东新区', '徐汇区', '闵行区', '嘉定区'],
+      JS: ['南京市', '苏州市', '无锡市', '常州市'],
+      BJ: ['海淀区', '朝阳区', '西城区']
+    };
+
+    function bindCascade(provId, cityId) {
+      const prov = document.getElementById(provId);
+      const city = document.getElementById(cityId);
+      prov.addEventListener('change', () => {
+        city.innerHTML = '<option value="">加载中...</option>';
+        const code = prov.value;
+        setTimeout(() => {
+          const list = CITY_DATA[code] || [];
+          city.innerHTML = '<option value="">请选择</option>' + list.map((c) => `<option value="${c}">${c}</option>`).join('');
+        }, 200);
+      });
+    }
+
+    bindCascade('cur-prov', 'cur-city');
+    bindCascade('hukou-prov', 'hukou-city');
+  </script>
+</body>
+</html>

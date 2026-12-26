@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>简历一键自动填写助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-wrap">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">简</div>
+        <div>
+          <div class="brand-title">简历自动填写助手</div>
+          <div class="brand-sub" id="profile-status">正在读取简历状态...</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-open-options" title="编辑我的个人信息">配置</button>
+    </header>
+
+    <section class="main-action">
+      <div class="mode-row">
+        <label class="mode-label">填写模式：</label>
+        <div class="seg-control">
+          <label class="seg-item">
+            <input type="radio" name="fillMode" value="empty_only" checked />
+            <span>仅填空白项</span>
+          </label>
+          <label class="seg-item">
+            <input type="radio" name="fillMode" value="overwrite" />
+            <span>覆盖已有项</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="btn-fill">
+        <span class="btn-main-text">一键自动填写当前页</span>
+        <span class="btn-sub-text">快捷键 Alt + Shift + F</span>
+      </button>
+
+      <div class="quick-tools">
+        <button class="secondary-btn" id="btn-undo">撤销本次填写</button>
+        <button class="secondary-btn" id="btn-clear">清除页面高亮</button>
+      </div>
+    </section>
+
+    <section class="notice hidden" id="notice-box"></section>
+
+    <section class="report hidden" id="report-box">
+      <div class="stats-grid">
+        <div class="stat-card stat-green">
+          <div class="stat-num" id="stat-filled">0</div>
+          <div class="stat-label">已自动填写</div>
+        </div>
+        <div class="stat-card stat-amber">
+          <div class="stat-num" id="stat-uncertain">0</div>
+          <div class="stat-label">建议核对</div>
+        </div>
+        <div class="stat-card stat-red">
+          <div class="stat-num" id="stat-missing">0</div>
+          <div class="stat-label">必填待处理</div>
+        </div>
+      </div>
+
+      <div class="detail-group hidden" id="missing-group">
+        <div class="detail-title">必填项未自动完成（点击定位到网页位置）：</div>
+        <ul class="detail-list" id="missing-list"></ul>
+      </div>
+
+      <div class="detail-group hidden" id="uncertain-group">
+        <div class="detail-title">建议人工确认的字段：</div>
+        <ul class="detail-list" id="uncertain-list"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>所有简历数据仅保存在您本机浏览器中</span>
+      <a href="#" id="link-options">编辑简历库 &gt;</a>
+    </footer>
+  </div>
+
+  <script src="../shared/schema.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

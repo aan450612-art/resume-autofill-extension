@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>我的简历信息库 - 简历一键自动填写助手</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-badge">简</div>
+        <div>
+          <div class="logo-title">个人简历信息库</div>
+          <div class="logo-desc">一次录入，全网自动填写</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="sidebar-nav">
+        <button class="nav-item active" data-tab="basic">个人基本信息</button>
+        <button class="nav-item" data-tab="intention">求职意向</button>
+        <button class="nav-item" data-tab="education">教育经历</button>
+        <button class="nav-item" data-tab="work">工作 / 实习经历</button>
+        <button class="nav-item" data-tab="project">项目经历</button>
+        <button class="nav-item" data-tab="skills">证书、技能与自我评价</button>
+        <button class="nav-item" data-tab="custom">自定义字段规则</button>
+        <button class="nav-item" data-tab="settings">高级设置与 AI 辅助</button>
+      </nav>
+
+      <div class="privacy-card">
+        <strong>隐私说明</strong>
+        <p>所有个人信息仅存储在您本地浏览器中，不会上传到任何服务器。</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">个人基本信息</h1>
+          <p class="subtitle">只填写您拥有的信息即可；空白项在自动填写时会自动跳过。</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btn-load-sample">填入示例数据</button>
+          <button class="btn btn-ghost" id="btn-import">导入 JSON</button>
+          <input type="file" id="file-import" accept=".json" style="display:none" />
+          <button class="btn btn-ghost" id="btn-export">导出备份</button>
+          <button class="btn btn-primary" id="btn-save">保存全部信息</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- 1. 基本信息 -->
+      <section class="panel active" data-panel="basic">
+        <div class="card">
+          <h2>身份与基础资料</h2>
+          <div class="form-grid">
+            <div class="field"><label>姓名</label><input data-path="basic.name" placeholder="例如：张明远" /></div>
+            <div class="field"><label>英文名</label><input data-path="basic.englishName" placeholder="例如：Mingyuan Zhang" /></div>
+            <div class="field">
+              <label>性别</label>
+              <select data-path="basic.gender">
+                <option value="">--请选择--</option>
+                <option value="男">男</option>
+                <option value="女">女</option>
+              </select>
+            </div>
+            <div class="field"><label>出生日期</label><input type="date" data-path="basic.birthDate" /></div>
+            <div class="field"><label>国籍/地区</label><input data-path="basic.nationality" placeholder="例如：中国大陆" /></div>
+            <div class="field"><label>民族</label><input data-path="basic.ethnicity" placeholder="例如：汉族" /></div>
+            <div class="field">
+              <label>婚姻状况</label>
+              <select data-path="basic.maritalStatus">
+                <option value="">--请选择--</option>
+                <option value="未婚">未婚</option>
+                <option value="已婚">已婚</option>
+                <option value="离异">离异</option>
+                <option value="保密">保密</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>政治面貌</label>
+              <select data-path="basic.politicalStatus">
+                <option value="">--请选择--</option>
+                <option value="中共党员">中共党员</option>
+                <option value="中共预备党员">中共预备党员</option>
+                <option value="共青团员">共青团员</option>
+                <option value="群众">群众</option>
+                <option value="民主党派">民主党派</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>证件类型</label>
+              <select data-path="basic.idType">
+                <option value="居民身份证">居民身份证</option>
+                <option value="护照">护照</option>
+                <option value="港澳居民来往内地通行证">港澳居民来往内地通行证</option>
+                <option value="台湾居民来往大陆通行证">台湾居民来往大陆通行证</option>
+              </select>
+            </div>
+            <div class="field"><label>身份证号 / 证件号码</label><input data-path="basic.idNumber" placeholder="18位身份证号" /></div>
+            <div class="field"><label>身高 (cm)</label><input data-path="basic.height" placeholder="例如：175" /></div>
+            <div class="field"><label>体重 (kg)</label><input data-path="basic.weight" placeholder="例如：65" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>联系方式与地址</h2>
+          <div class="form-grid">
+            <div class="field"><label>手机区号 / 地区</label><input data-path="basic.phoneCode" placeholder="中国大陆" /></div>
+            <div class="field"><label>移动电话 / 手机号</label><input data-path="basic.phone" placeholder="11位手机号" /></div>
+            <div class="field"><label>电子邮箱</label><input type="email" data-path="basic.email" placeholder="建议常用个人邮箱" /></div>
+            <div class="field"><label>微信号</label><input data-path="basic.wechat" /></div>
+            <div class="field"><label>现居住地 - 省/直辖市</label><input data-path="basic.currentProvince" placeholder="例如：上海市 / 江苏省" /></div>
+            <div class="field"><label>现居住地 - 市/区</label><input data-path="basic.currentCity" placeholder="例如：浦东新区 / 苏州市" /></div>
+            <div class="field"><label>现居住地 - 区/县（可选）</label><input data-path="basic.currentDistrict" placeholder="例如：工业园区" /></div>
+            <div class="field"><label>邮政编码</label><input data-path="basic.postalCode" placeholder="例如：200000" /></div>
+            <div class="field"><label>户口所在地 - 省/直辖市</label><input data-path="basic.hukouProvince" placeholder="例如：江苏省" /></div>
+            <div class="field"><label>户口所在地 - 市</label><input data-path="basic.hukouCity" placeholder="例如：苏州市" /></div>
+            <div class="field"><label>籍贯 - 省</label><input data-path="basic.nativePlaceProvince" placeholder="例如：江苏省" /></div>
+            <div class="field"><label>籍贯 - 市</label><input data-path="basic.nativePlaceCity" placeholder="例如：苏州市" /></div>
+            <div class="field span-2"><label>通信地址 / 详细住址</label><input data-path="basic.address" placeholder="省市区 + 街道门牌号" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>最高学历概览与紧急联系人</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label>最高学历</label>
+              <select data-path="basic.highestEducation">
+                <option value="">--请选择--</option>
+                <option value="博士">博士</option>
+                <option value="硕士">硕士</option>
+                <option value="本科">本科</option>
+                <option value="大专">大专</option>
+                <option value="高中">高中</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>最高学位</label>
+              <select data-path="basic.highestDegree">
+                <option value="">--请选择--</option>
+                <option value="博士学位">博士学位</option>
+                <option value="硕士学位">硕士学位</option>
+                <option value="学士学位">学士学位</option>
+                <option value="无学位">无学位</option>
+              </select>
+            </div>
+            <div class="field"><label>毕业院校</label><input data-path="basic.school" placeholder="最高学历院校" /></div>
+            <div class="field"><label>专业</label><input data-path="basic.major" placeholder="所学专业名称" /></div>
+            <div class="field"><label>毕业时间</label><input data-path="basic.graduationDate" placeholder="例如：2025-06" /></div>
+            <div class="field"><label>工作年限</label><input data-path="basic.workYears" placeholder="例如：应届毕业生 / 3年" /></div>
+            <div class="field"><label>紧急联系人姓名</label><input data-path="basic.emergencyContactName" /></div>
+            <div class="field"><label>与本人关系</label><input data-path="basic.emergencyContactRelation" placeholder="例如：父亲 / 母亲" /></div>
+            <div class="field"><label>紧急联系人电话</label><input data-path="basic.emergencyContactPhone" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 求职意向 -->
+      <section class="panel" data-panel="intention">
+        <div class="card">
+          <h2>求职意向</h2>
+          <div class="form-grid">
+            <div class="field"><label>期望职位</label><input data-path="jobIntention.targetPosition" placeholder="例如：嵌入式软件工程师" /></div>
+            <div class="field"><label>期望工作城市</label><input data-path="jobIntention.targetCity" placeholder="例如：上海" /></div>
+            <div class="field"><label>期望薪资</label><input data-path="jobIntention.expectedSalary" placeholder="例如：18000 或 18k-22k" /></div>
+            <div class="field"><label>目前薪资（社招选填）</label><input data-path="jobIntention.currentSalary" /></div>
+            <div class="field"><label>预计到岗时间</label><input data-path="jobIntention.availableDate" placeholder="例如：随时到岗 / 1个月内" /></div>
+            <div class="field">
+              <label>期望工作性质</label>
+              <select data-path="jobIntention.jobType">
+                <option value="全职">全职</option>
+                <option value="实习">实习</option>
+                <option value="兼职">兼职</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 教育经历 -->
+      <section class="panel" data-panel="education">
+        <div class="section-bar">
+          <p>按从最高学历到低学历的顺序填写，网页有多段教育经历表单时会依次自动填充。</p>
+          <button class="btn btn-secondary" id="btn-add-edu">+ 添加一段教育经历</button>
+        </div>
+        <div id="education-list" class="repeatable-list"></div>
+      </section>
+
+      <!-- 4. 工作/实习经历 -->
+      <section class="panel" data-panel="work">
+        <div class="section-bar">
+          <p>按时间从近到远填写工作或实习经历。</p>
+          <button class="btn btn-secondary" id="btn-add-work">+ 添加一段工作/实习经历</button>
+        </div>
+        <div id="work-list" class="repeatable-list"></div>
+      </section>
+
+      <!-- 5. 项目经历 -->
+      <section class="panel" data-panel="project">
+        <div class="section-bar">
+          <p>填写代表性的科研或工程项目经历。</p>
+          <button class="btn btn-secondary" id="btn-add-project">+ 添加一段项目经历</button>
+        </div>
+        <div id="project-list" class="repeatable-list"></div>
+      </section>
+
+      <!-- 6. 证书、技能与自我评价 -->
+      <section class="panel" data-panel="skills">
+        <div class="card">
+          <div class="card-head">
+            <h2>证书与获奖</h2>
+            <button class="btn btn-secondary btn-sm" id="btn-add-cert">+ 添加证书</button>
+          </div>
+          <div id="cert-list" class="repeatable-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>语言、技能与个人主页</h2>
+          <div class="form-grid">
+            <div class="field"><label>英语等级</label><input data-path="skills.englishLevel" placeholder="例如：CET-6 / 雅思7.0" /></div>
+            <div class="field"><label>英语分数</label><input data-path="skills.englishScore" placeholder="例如：568" /></div>
+            <div class="field"><label>GitHub / 代码主页</label><input data-path="skills.github" placeholder="https://github.com/..." /></div>
+            <div class="field"><label>个人博客 / 作品集</label><input data-path="skills.blog" placeholder="https://..." /></div>
+            <div class="field span-2"><label>语言能力描述</label><input data-path="skills.otherLanguages" placeholder="例如：英语（熟练阅读技术文档及口语交流）" /></div>
+            <div class="field span-2"><label>专业技能描述</label><textarea rows="4" data-path="skills.skillsText" placeholder="编程语言、工具链、专业技能..."></textarea></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>自我评价 / 个人优势</h2>
+          <div class="field">
+            <textarea rows="5" data-path="selfEvaluation.summary" placeholder="简要介绍您的专业背景、核心优势与职业素养..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 自定义字段规则 -->
+      <section class="panel" data-panel="custom">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>自定义关键词匹配规则</h2>
+              <p class="card-hint">遇到公司特有的反复出现的问题（如“是否接受调剂”、“招聘信息来源”、“是否有亲属在公司”），在此添加规则即可全网自动填写，优先级高于内置规则。</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-add-custom">+ 新增规则</button>
+          </div>
+          <div id="custom-list" class="repeatable-list"></div>
+        </div>
+      </section>
+
+      <!-- 8. 高级设置与 AI 辅助 -->
+      <section class="panel" data-panel="settings">
+        <div class="card">
+          <h2>常规填写偏好</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label>默认填写模式</label>
+              <select id="set-fillMode">
+                <option value="empty_only">仅填写空白项（推荐，避免覆盖手动修改）</option>
+                <option value="overwrite">覆盖已有内容</option>
+              </select>
+            </div>
+            <div class="field checkbox-field">
+              <label><input type="checkbox" id="set-highlight" /> 填写后在网页高亮标注结果（绿/黄/红）</label>
+            </div>
+            <div class="field checkbox-field">
+              <label><input type="checkbox" id="set-floatingBar" /> 填写后在网页右下角显示快速核对/撤销浮条</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>AI 智能字段映射（可选，隐私安全设计）</h2>
+          <p class="card-hint">
+            内置规则已覆盖绝大多数常见中英文招聘字段，<strong>无需 AI 即可离线使用</strong>。<br />
+            如果遇到极其冷门的官网字段名称，可开启 AI 辅助映射：<strong>仅向模型发送网页表单的“字段标签名”与标准键清单，绝不发送您的姓名、身份证号、手机号等真实隐私信息</strong>，真实数据全部在您本机填充。
+          </p>
+          <div class="form-grid" style="margin-top: 12px;">
+            <div class="field checkbox-field span-2">
+              <label><input type="checkbox" id="set-aiEnabled" /> 启用 AI 辅助识别未匹配字段（支持 DeepSeek / 通义千问 / OpenAI / 本地 Ollama）</label>
+            </div>
+            <div class="field">
+              <label>API Base URL</label>
+              <input id="set-aiBaseUrl" placeholder="https://api.deepseek.com/v1" />
+            </div>
+            <div class="field">
+              <label>模型名称</label>
+              <input id="set-aiModel" placeholder="deepseek-chat" />
+            </div>
+            <div class="field span-2">
+              <label>API Key（仅保存在本机浏览器）</label>
+              <input type="password" id="set-aiApiKey" placeholder="sk-..." />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/schema.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
